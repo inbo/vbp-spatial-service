@@ -22,7 +22,10 @@ ext {
     drivers = ["firefox", "chrome", "chromeHeadless"]
 }
 
-def alaSecurityLibsVersion='7.1.0'
+// 7.2.0-SNAPSHOT (grails6 branch), pinned to the 2026-11-09 build: 7.1.0 rejects every @RequireApiKey
+// without scopes (#62). The plugins and the libraries have different build numbers.
+def alaSecurityLibsVersion='7.2.0-20261109.063300-7'
+def alaSecurityCoreVersion='7.2.0-20261109.063300-9'
 def geotoolsVersion='27.2'
 
 bootWar {
@@ -135,7 +138,11 @@ dependencies {
     implementation "org.grails.plugins:ala-auth:$alaSecurityLibsVersion"
     implementation "org.grails.plugins:ala-ws-plugin:$alaSecurityLibsVersion"
     implementation "org.grails.plugins:ala-ws-security-plugin:$alaSecurityLibsVersion"
-    implementation "au.org.ala:userdetails-service-client:$alaSecurityLibsVersion"
+    implementation "au.org.ala:userdetails-service-client:$alaSecurityCoreVersion"
+    // Transitive dependencies of the plugins above (declared as 7.2.0-SNAPSHOT), pinned so they do not float
+    implementation "au.org.ala:ala-ws-security:$alaSecurityCoreVersion"
+    implementation "au.org.ala:ala-security-common:$alaSecurityLibsVersion"
+    implementation "au.org.ala:pac4j-oidc-state-pool:7.2.0-20261109.063300-3"
 
 //    implementation 'org.grails.plugins:ala-cors-plugin:0.1-SNAPSHOT'
     implementation 'au.org.ala.plugins:openapi:1.3.0'

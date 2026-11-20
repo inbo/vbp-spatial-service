@@ -8,9 +8,8 @@
     <meta name="breadcrumbs" content="${g.createLink(uri: baseUrl)}, Spatial Service"/>
     <g:set var="entityName" value="${message(code: 'task.label', default: 'Task')}"/>
     <script src="${resource(dir: 'js', file: 'jquery.js')}"></script>
-    <script src="${resource(dir: 'js', file: 'jquery.dataTables.min.js')}"></script>
-    <link rel="stylesheet" href="${resource(dir: 'css', file: 'jquery.dataTables.min.css')}" type="text/css">
-    <link rel="stylesheet" href="${resource(dir: 'css', file: 'fluid.css')}" type="text/css">
+    <script src="${resource(dir: 'js', file: 'datatables.min.js')}"></script>
+    <link rel="stylesheet" href="${resource(dir: 'css', file: 'datatables.min.css')}" type="text/css">
 </head>
 
 <body class="fluid">
@@ -35,26 +34,31 @@
     }
 </script>
 
-<div class="col-lg-8">
-</div>
+<div class="row" style="margin-left: 15px; margin-right: 15px;">
+    <div class="col-lg-8">
+    </div>
 
-<div class="col-lg-4">
-    <div class="panel panel-default">
-        <div class="panel-heading">Navigation</div>
-
-        <div class="panel-body">
-            <li><g:link controller="manageLayers" action="uploads">Show all uploads</g:link></li>
-            <li><g:link controller="manageLayers" action="layers">Show all Layers</g:link></li>
-            <li><g:link controller="tasks" action="all">Show all Tasks</g:link></li>
-            <li><g:link controller="tasks" action="index">Show active Tasks</g:link></li>
-            <li><g:link controller="manageLayers" action="remote">Copy Layers from remote server</g:link></li>
+    <div class="col-lg-4">
+        <div class="card mb-3">
+            <div class="card-header">
+                <h4 class="card-title mb-0">Navigation</h4>
+            </div>
+            <div class="card-body">
+                <ul class="list-unstyled mb-0">
+                    <li><g:link controller="manageLayers" action="uploads">Show all uploads</g:link></li>
+                    <li><g:link controller="manageLayers" action="layers">Show all Layers</g:link></li>
+                    <li><g:link controller="tasks" action="all">Show all Tasks</g:link></li>
+                    <li><g:link controller="tasks" action="index">Show active Tasks</g:link></li>
+                    <li><g:link controller="manageLayers" action="remote">Copy Layers from remote server</g:link></li>
+                </ul>
+            </div>
         </div>
     </div>
 </div>
 
 <form class="listSearchForm">
     <div class="input-append" id="searchLists">
-        <div class="form-inline">
+        <div class="d-flex">
             <label>Search term</label>
             <input class="input-xlarge" id="appendedInputButton" name="q" type="text" value="${params.q}"
                    placeholder="Search tasks">
@@ -91,7 +95,7 @@
 
     <h1><g:message code="default.list.label" args="[entityName]"/> (${taskInstanceCount ?: 0})</h1>
     <g:if test="${flash.message}">
-        <div class="message" role="status">${flash.message}</div>
+        <div class="alert alert-info" role="status">${flash.message}</div>
     </g:if>
 
     <table class="table table-bordered table-striped" name="tasks">
@@ -138,9 +142,9 @@
 
                 <td>${taskInstance?.userId}</td>
 
-                <td><g:link action="reRun" class="btn btn-sm btn-default" id="${taskInstance.id}"
+                <td><g:link action="reRun" class="btn btn-sm btn-default btn-outline-dark" id="${taskInstance.id}"
                             params="${params}">re-run task</g:link>
-                    <g:link action="uiCancel" class="btn btn-sm btn-default" id="${taskInstance.id}"
+                    <g:link action="uiCancel" class="btn btn-sm btn-default btn-outline-dark" id="${taskInstance.id}"
                             params="${params}">cancel</g:link></td>
 
             </tr>

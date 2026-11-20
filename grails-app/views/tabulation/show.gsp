@@ -5,7 +5,6 @@
     <meta name="breadcrumbs"
           content="${g.createLink(controller: 'main', action: 'index')}, Spatial Service \\ ${g.createLink(controller: 'tabulation', action: 'index')}, Tabulations"/>
     <meta name="layout" content="ala-main"/>
-    <link rel="stylesheet" href="${resource(dir: 'css', file: 'fluid.css')}" type="text/css">
 </head>
 
 <body class="fluid">
@@ -27,7 +26,7 @@ body {
 
 <div class="container-fluid">
     <div><span>${info}</span></div>
-    <table id="layersTable" name="layersTable" class="table table-bordered table-striped table-condensed">
+    <table id="layersTable" name="layersTable" class="table table-bordered table-striped table-sm">
         <thead>
         <tr>
             <g:each var="row" in="${data.take(1)}">

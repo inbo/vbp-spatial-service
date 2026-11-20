@@ -777,6 +777,16 @@ class SpatialObjectsService {
         }
     }
 
+    String getUserUploadedObjectUserId(int pid) {
+        String userId = null
+        String sql = "SELECT user_id FROM uploaded_objects_metadata WHERE pid = ?"
+        Sql.newInstance(dataSource).query(sql, [Integer.toString(pid)], { ResultSet rs ->
+            if (rs.next()) {
+                userId = rs.getString(1)
+            }
+        })
+        return userId
+    }
 
     @Transactional
     boolean deleteUserUploadedObject(int pid) {
@@ -887,7 +897,7 @@ class SpatialObjectsService {
 
                 String query = "select st_astext(st_collect(geom)) as wkt from (select (st_dump(the_geom)).geom as geom from objects where pid in ('" + ids.join("','") + "')) tmp"
                 Sql.newInstance(dataSource).eachRow(query, { GroovyResultSet row ->
-                    os.write(row.getObject(1).toString().bytes)
+                    os.write(row.getObject('wkt').toString().bytes)
                 })
             } else {
                 streamObjectsGeometryById(os, cleanObjectId(id).toString(), 'wkt')
@@ -908,7 +918,7 @@ class SpatialObjectsService {
             if (!file.exists()) {
                 Util.zip(filePrefix + "-shp.zip",
                         [filePrefix + ".shp", filePrefix + ".shx", filePrefix + ".dbf", filePrefix + ".fix"] as String[],
-                        ['envelope.shp', "envelope.shx", "envelope.dbf", "envelope.fix"] as String)
+                        ['envelope.shp', "envelope.shx", "envelope.dbf", "envelope.fix"] as String[])
             }
             InputStream is
             try {

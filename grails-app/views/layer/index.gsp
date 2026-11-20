@@ -6,29 +6,29 @@
     <meta name="breadcrumbs" content="${g.createLink(uri: baseUrl)}, Spatial Service"/>
     <meta name="layout" content="ala-main"/>
     <script src="${resource(dir: 'js', file: 'jquery.js')}"></script>
-    <script src="${resource(dir: 'js', file: 'jquery.dataTables.min.js')}"></script>
-    <link rel="stylesheet" href="${resource(dir: 'css', file: 'jquery.dataTables.min.css')}" type="text/css">
-    <link rel="stylesheet" href="${resource(dir: 'css', file: 'fluid.css')}" type="text/css">
+    <script src="${resource(dir: 'js', file: 'datatables.min.js')}"></script>
+    <link rel="stylesheet" href="${resource(dir: 'css', file: 'datatables.min.css')}" type="text/css">
     <style>
     #layersTable {
         font-size: 11px;
+        border-collapse: collapse;
     }
     </style>
 </head>
 
 <body class="fluid">
 <g:set var="spatialConfig" bean="spatialConfig"/>
-<div class="pull-right">
-    <button onclick="downloadCSV()" class="btn btn-sm btn-default">
-        <i class="glyphicon glyphicon-download-alt"></i> Download as CSV
+<div style="float: right">
+    <button onclick="downloadCSV()" class="btn btn-sm btn-default btn-outline-dark">
+        <i class="fas fa-download"></i> Download as CSV
     </button>
-    <g:link controller="layer" action="index" class="btn btn-sm btn-default">
-        <i class="glyphicon glyphicon-"></i> JSON
+    <g:link controller="layer" action="index" class="btn btn-sm btn-default btn-outline-dark">
+        JSON
     </g:link>
 </div>
 
 <h1>Available Spatial Layers</h1>
-<table id="layersTable" name="layersTable" class="table table-bordered table-striped table-condensed">
+<table id="layersTable" name="layersTable" class="table table-bordered table-striped table-sm">
     <thead>
     <tr>
         <th>Display&nbsp;name</th>
@@ -79,7 +79,7 @@
         })
         $('#layersTable').DataTable();
         $('#layersTable_wrapper input').addClass('form-control');
-        $('#layersTable_filter').addClass('form-group');
+        $('#layersTable_filter').addClass('mb-3');
     });
 
     function downloadCSV() {

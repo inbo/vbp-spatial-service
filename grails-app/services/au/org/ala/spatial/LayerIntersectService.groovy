@@ -360,17 +360,6 @@ class LayerIntersectService {
 
         HashMap<String, String> output = new HashMap<String, String>()
 
-//        if (layerService.getShapeFileCache() != null) {
-//            HashMap<String, SimpleShapeFile> ssfs = layerService.getShapeFileCache().getAll()
-//            for (Entry<String, SimpleShapeFile> entry : ssfs.entrySet()) {
-//                String s = entry.getValue().intersect(longitude, latitude)
-//                if (s == null) {
-//                    s = ""
-//                }
-//                output.put(entry.getKey(), s)
-//            }
-//        }
-
         if (gridReaders != null) {
             GridCacheReader gcr = null
             HashMap<String, Float> gridValues = null
@@ -446,16 +435,8 @@ class LayerIntersectService {
 
         } else if (1 == gridcacheToUse) {
 
-            //contextual intersections
-            if (layerService.getShapeFileCache() != null) {
-                HashMap<String, SimpleShapeFile> ssfs = layerService.getShapeFileCache().getAll()
-                for (Entry<String, SimpleShapeFile> entry : ssfs.entrySet()) {
-
-                    for (int i = 0; i < points.length; i++) {
-                        output[i].put(entry.getKey(), entry.getValue().intersect(points[i][0], points[i][1]))
-                    }
-                }
-            }
+            // Contextual layers are not sampled from the grid cache: the shapefile cache is
+            // filled lazily per file and field, so there is no list of all loaded layers to sample.
 
             //environmental intersections
             if (gridReaders != null) {

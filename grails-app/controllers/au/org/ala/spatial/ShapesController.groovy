@@ -546,6 +546,7 @@ class ShapesController {
 
         if (!spatialAuthService.isAdmin() && authService.getUserId() != spatialObjectsService.getUserUploadedObjectUserId(pid)) {
             render status: 403, text: "Permission required."
+            return
         }
 
         render processGeoJSONRequest(normaliseRequest(request.JSON as JSONObject), pid) as JSON
@@ -596,6 +597,7 @@ class ShapesController {
 
         if (!spatialAuthService.isAdmin() && authService.getUserId() != spatialObjectsService.getUserUploadedObjectUserId(pid)) {
             render status: 403, text: "Permission required."
+            return
         }
 
         def namesearch = params.containsKey('namesearch') ? params.namesearch.toString().toBoolean() : false
@@ -937,6 +939,7 @@ class ShapesController {
 
         if (!spatialAuthService.isAdmin() && authService.getUserId() != spatialObjectsService.getUserUploadedObjectUserId(objectPid)) {
             render status: 403, text: "Permission required."
+            return
         }
 
         render processShapeFileFeatureRequest(normaliseRequest(request.getJSON() as JSONObject), objectPid, shapeId, featureIndex) as JSON
@@ -978,6 +981,7 @@ class ShapesController {
 
         if (!spatialAuthService.isAdmin() && authService.getUserId() != spatialObjectsService.getUserUploadedObjectUserId(objectPid)) {
             render status: 403, text: "Permission required."
+            return
         }
 
         render processPointRadiusRequest(normaliseRequest(request.getJSON() as JSONObject), objectPid, latitude, longitude, radius) as JSON
@@ -1044,6 +1048,7 @@ class ShapesController {
         if (request.method == "DELETE") {
             if (!spatialAuthService.isAdmin() && authService.getUserId() != spatialObjectsService.getUserUploadedObjectUserId(pid)) {
                 render status: 403, text: "Permission required."
+                return
             }
 
             Map<String, Object> retMap = new HashMap<String, Object>()

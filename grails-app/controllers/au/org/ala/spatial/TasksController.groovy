@@ -331,6 +331,7 @@ class TasksController {
         }
 
         if (errors) {
+            log.warn("Rejected task '${name}' with invalid input (user: ${userId}): ${errors}")
             response.status = 400
             render errors as JSON
         } else {

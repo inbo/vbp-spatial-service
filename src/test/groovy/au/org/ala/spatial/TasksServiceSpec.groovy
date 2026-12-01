@@ -115,6 +115,24 @@ class TasksServiceSpec extends Specification implements ServiceUnitTest<TasksSer
 //        //test formattedOutput
 //    }
 
+    void "validateInput rejects species input with unsupported properties"() {
+        when:
+        def errors = service.validateInput('Maxent',
+                [species: [q: ['species_list:dr1'], name: 'My list', bs: 'https://biocache', species_list: 'dr1']], true)
+
+        then:
+        errors.species == "Input parameter species has an unsupported property 'species_list'."
+    }
+
+    void "validateInput accepts a regular species input"() {
+        when:
+        def errors = service.validateInput('Maxent',
+                [species: [q: ['species_list:dr1'], name: 'My list', bs: 'https://biocache', ws: 'https://hub']], true)
+
+        then:
+        !errors.containsKey('species')
+    }
+
     void "getAllSpec"() {
         when:
         def allSpec = service.getAllSpec()

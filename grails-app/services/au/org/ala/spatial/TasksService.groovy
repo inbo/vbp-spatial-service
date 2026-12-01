@@ -452,6 +452,23 @@ class TasksService {
 //                    }
                 }
             }
+
+            // species inputs must convert to SpeciesInput, as create() and the processes do
+            if (SPECIES == v.type && (input.get(k) instanceof Map || input.get(k) instanceof List)) {
+                def items = input.get(k) instanceof Map ? [input.get(k)] : input.get(k)
+                for (def item : items) {
+                    if (!(item instanceof Map)) {
+                        errors.put(k, "Input parameter $k must contain species objects.")
+                        break
+                    }
+                    try {
+                        new SpeciesInput(item)
+                    } catch (MissingPropertyException e) {
+                        errors.put(k, "Input parameter $k has an unsupported property '${e.property}'.")
+                        break
+                    }
+                }
+            }
         }
 
         errors

@@ -89,6 +89,30 @@ class GeoserverRestSpec extends Specification implements ServiceUnitTest<Publish
         requests.containsAll(['POST /rest/styles', 'PUT /rest/styles/grid', 'PUT /rest/layers/ALA:grid'])
     }
 
+    def "a shapefile is published with the style next to it"() {
+        when:
+        def errors = service.layerToGeoserver(layerFiles('areas', 'shp', 'sld'), dir.path)
+
+        then:
+        errors.isEmpty()
+        requests.containsAll(['POST /rest/styles', 'PUT /rest/styles/areas', 'PUT /rest/layers/ALA:areas'])
+    }
+
+    def "a #type layer does not get a style that failed to upload"() {
+        given:
+        rejected = ['PUT /rest/styles/bad']
+
+        when:
+        def errors = service.layerToGeoserver(layerFiles('bad', type, 'sld'), dir.path)
+
+        then:
+        errors.values().any { it.startsWith('400') }
+        !requests.contains('PUT /rest/layers/ALA:bad')
+
+        where:
+        type << ['tif', 'shp']
+    }
+
     def "a style output is created and uploaded"() {
         given:
         layerFiles('field', 'sld')

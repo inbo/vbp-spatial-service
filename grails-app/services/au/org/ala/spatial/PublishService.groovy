@@ -383,15 +383,15 @@ class PublishService {
                                         extra, geoserverUsername, geoserverPassword, sld.getPath())
                                 if (!out.startsWith("200") && !out.startsWith("201")) {
                                     errors.put(String.valueOf(System.currentTimeMillis()), out)
-                                }
-
-                                //Apply style
-                                String data = "<layer><enabled>true</enabled><defaultStyle><name>" + name +
-                                        "</name></defaultStyle></layer>"
-                                out = UploadSpatialResource.assignSld(geoserverUrl + "/rest/layers/ALA:" + name, extra,
-                                        geoserverUsername, geoserverPassword, data)
-                                if (!out.startsWith("200") && !out.startsWith("201")) {
-                                    errors.put(String.valueOf(System.currentTimeMillis()), out)
+                                } else {
+                                    //Apply style. GeoServer also accepts a style that does not exist, which breaks the layer
+                                    String data = "<layer><enabled>true</enabled><defaultStyle><name>" + name +
+                                            "</name></defaultStyle></layer>"
+                                    out = UploadSpatialResource.assignSld(geoserverUrl + "/rest/layers/ALA:" + name, extra,
+                                            geoserverUsername, geoserverPassword, data)
+                                    if (!out.startsWith("200") && !out.startsWith("201")) {
+                                        errors.put(String.valueOf(System.currentTimeMillis()), out)
+                                    }
                                 }
                             }
                         } catch (err) {
@@ -401,7 +401,7 @@ class PublishService {
                 } else if (file.endsWith('.shp')) {
                     def shp = new File(p)
                     def name = shp.getName().replace('.shp', '')
-                    def sld = new File(name + ".sld")
+                    def sld = new File(p.replace(".shp", ".sld"))
 
                     callGeoserverDelete("/rest/workspaces/ALA/datastores/" + name)
 
@@ -433,7 +433,7 @@ class PublishService {
 
                     if (sld.exists()) {
                         //Create style
-                        def out = UploadSpatialResource.sld(geoserverUrl + "/rest/styles/", geoserverUsername, geoserverPassword, name, name, sld.getPath())
+                        def out = UploadSpatialResource.sld(geoserverUrl, geoserverUsername, geoserverPassword, name, name, sld.getPath())
 
                         if (!out.startsWith("200") && !out.startsWith("201")) {
                             errors.put(String.valueOf(System.currentTimeMillis()), out)

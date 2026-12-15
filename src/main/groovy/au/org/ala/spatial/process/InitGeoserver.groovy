@@ -105,7 +105,7 @@ class InitGeoserver extends SlaveProcess {
 
         resource = InitGeoserver.class.getResource("/geoserver/scale.xml")
         entity = new StringRequestEntity(resource.text, "application/json", "UTF-8")
-        restCall("Create the 'scale' layout that is used by biocache-service", "PUT", "/rest/resource/layout/scale.xml", entity)
+        restCall("Create the 'scale' layout that is used by biocache-service", "PUT", "/rest/resource/layouts/scale.xml", entity)
     }
 
     void setupWorkspace() {

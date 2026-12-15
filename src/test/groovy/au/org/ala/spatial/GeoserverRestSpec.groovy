@@ -1,5 +1,6 @@
 package au.org.ala.spatial
 
+import au.org.ala.spatial.dto.TaskWrapper
 import au.org.ala.spatial.process.InitGeoserver
 import com.sun.net.httpserver.HttpExchange
 import com.sun.net.httpserver.HttpHandler
@@ -123,6 +124,18 @@ class GeoserverRestSpec extends Specification implements ServiceUnitTest<Publish
         then:
         errors.isEmpty()
         requests == ['POST /rest/styles', 'PUT /rest/styles/field']
+    }
+
+    def "the scale layout is uploaded to the directory GeoServer reads layouts from"() {
+        given:
+        def process = new InitGeoserver(geoserverUrl: spatialConfig.geoserver.url, username: 'admin', password: 'geoserver')
+        process.taskWrapper = new TaskWrapper(task: new Task(history: [:]))
+
+        when:
+        process.uploadLayoutFiles()
+
+        then:
+        requests == ['PUT /rest/resource/layouts/scale.xml']
     }
 
     def "fixLayerStyles creates the outline style"() {

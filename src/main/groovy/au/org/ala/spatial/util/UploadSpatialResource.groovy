@@ -116,7 +116,7 @@ class UploadSpatialResource {
         String extra = ""
 
         // Create sld
-        loadCreateStyle(geoserverUrl + "/rest/styles/",
+        loadCreateStyle(geoserverUrl + "/rest/styles",
                 extra, geoserverUsername, geoserverPassword, styleName)
 
         // Upload sld

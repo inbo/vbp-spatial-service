@@ -132,7 +132,7 @@ class PublishService {
 
                     //Create style
                     String extra = ""
-                    String out = UploadSpatialResource.loadCreateStyle(geoserverUrl + "/rest/styles/",
+                    String out = UploadSpatialResource.loadCreateStyle(geoserverUrl + "/rest/styles",
                             extra, geoserverUsername, geoserverPassword, name)
                     if (!out.startsWith("200") && !out.startsWith("201")) {
                         //ignore errors
@@ -372,7 +372,7 @@ class PublishService {
                             if (sld.exists()) {
                                 //Create style
                                 String extra = ""
-                                String out = UploadSpatialResource.loadCreateStyle(geoserverUrl + "/rest/styles/",
+                                String out = UploadSpatialResource.loadCreateStyle(geoserverUrl + "/rest/styles",
                                         extra, geoserverUsername, geoserverPassword, name)
                                 if (!out.startsWith("200") && !out.startsWith("201")) {
                                     errors.put(String.valueOf(System.currentTimeMillis()), out)

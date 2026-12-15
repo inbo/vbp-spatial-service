@@ -1,6 +1,6 @@
-FROM kartoza/geoserver:2.23.2
+FROM kartoza/geoserver:3.0.2
 
-RUN apt-get -y update && apt-get install -y wget netcat
+RUN apt-get -y update && apt-get install -y wget netcat-openbsd
 
 RUN mkdir -p /data/geoserver_data_dir/gwc \
   /data/geoserver_data_dir/footprints_dir \

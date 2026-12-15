@@ -454,8 +454,10 @@ class TasksService {
             }
 
             // species inputs must convert to SpeciesInput, as create() and the processes do
-            if (SPECIES == v.type && (input.get(k) instanceof Map || input.get(k) instanceof List)) {
-                def items = input.get(k) instanceof Map ? [input.get(k)] : input.get(k)
+            // containsKey because JSONObject.get throws when an optional input is missing
+            def species = SPECIES == v.type && input.containsKey(k) ? input.get(k) : null
+            if (species instanceof Map || species instanceof List) {
+                def items = species instanceof Map ? [species] : species
                 for (def item : items) {
                     if (!(item instanceof Map)) {
                         errors.put(k, "Input parameter $k must contain species objects.")

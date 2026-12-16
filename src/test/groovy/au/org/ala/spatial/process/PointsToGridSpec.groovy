@@ -158,7 +158,7 @@ class PointsToGridSpec extends Specification implements GrailsUnitTest {
             if (file.isDirectory()) {
                 tested.addAll(compareDir(file, "${expectedDir}/${file.name}", replacementId))
             } else {
-                File expect = new File(TestUtil.getResourcePath("${expectedDir}/${file.name.replace(replacementId, '*')}"))
+                File expect = new File(TestUtil.getResourcePath("${expectedDir}/${file.name.replace(replacementId, 'TASKID')}"))
                 tested.add(expect)
                 assert compareFiles(file, expect)
             }

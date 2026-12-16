@@ -133,6 +133,16 @@ class TasksServiceSpec extends Specification implements ServiceUnitTest<TasksSer
         !errors.containsKey('species')
     }
 
+    void "validateInput accepts JSON input without the optional species"() {
+        when:
+        def errors = service.validateInput('ScatterplotCreate',
+                JSON.parse('{"species1": {"q": ["*:*"], "name": "All species"}}'), true)
+
+        then:
+        notThrown(Exception)
+        !errors.containsKey('species2')
+    }
+
     void "getAllSpec"() {
         when:
         def allSpec = service.getAllSpec()

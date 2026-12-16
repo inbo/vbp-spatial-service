@@ -8,7 +8,15 @@ services:
       context: ./geoserver
     container_name: geoserver
     environment:
-      - JAVA_OPTS=-Xmx2g -Xms128m -Xss512k -Djava.awt.headless=true
+      - EXTRA_JAVA_OPTS=-Xmx2g -Xms128m -Xss512k
+      - SKIP_DEMO_DATA=true
+      - CORS_ENABLED=true
+      - JSONP_ENABLED=true
+      # Write the data directory as the first user of the host instead of root
+      - RUN_UNPRIVILEGED=true
+      - RUN_WITH_USER_UID=1000
+      - RUN_WITH_USER_GID=1000
+      - CHANGE_OWNERSHIP_ON_FOLDERS=/data/geoserver_data_dir /usr/local/tomcat/conf /usr/local/tomcat/logs /usr/local/tomcat/work /usr/local/tomcat/temp
     env_file: ./.env
     volumes:
       #geoserver data folder

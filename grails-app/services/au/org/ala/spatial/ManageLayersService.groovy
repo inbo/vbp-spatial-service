@@ -1478,7 +1478,7 @@ class ManageLayersService {
 
         def extra = ''
 
-        UploadSpatialResource.loadCreateStyle(geoserverUrl + "/rest/styles/",
+        UploadSpatialResource.loadCreateStyle(geoserverUrl + "/rest/styles",
                 extra, geoserverUsername, geoserverPassword, "outline")
         File tmpFile = File.createTempFile("sld", "xml")
         tmpFile.write(data)
@@ -1502,7 +1502,7 @@ class ManageLayersService {
                 stylesRequired.push(linear)
 
                 // add layerName_linear sld if required
-                UploadSpatialResource.loadCreateStyle(geoserverUrl + "/rest/styles/",
+                UploadSpatialResource.loadCreateStyle(geoserverUrl + "/rest/styles",
                         extra, geoserverUsername, geoserverPassword, linear)
                 tmpFile = File.createTempFile("sld", "xml")
                 tmpFile.write(getLinearStyle(layerName, false))

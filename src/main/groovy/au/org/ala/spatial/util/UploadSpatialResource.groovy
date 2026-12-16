@@ -116,12 +116,16 @@ class UploadSpatialResource {
         String extra = ""
 
         // Create sld
-        loadCreateStyle(geoserverUrl + "/rest/styles/",
+        loadCreateStyle(geoserverUrl + "/rest/styles",
                 extra, geoserverUsername, geoserverPassword, styleName)
 
         // Upload sld
-        loadSld(geoserverUrl + "/rest/styles/" + styleName,
+        String uploaded = loadSld(geoserverUrl + "/rest/styles/" + styleName,
                 extra, geoserverUsername, geoserverPassword, pathToSldFile)
+        if (!uploaded.startsWith("200") && !uploaded.startsWith("201")) {
+            // GeoServer also accepts a style that does not exist, which breaks the layer
+            return uploaded
+        }
 
         // Apply style
         String data = "<layer><enabled>true</enabled><defaultStyle><name>" + styleName +

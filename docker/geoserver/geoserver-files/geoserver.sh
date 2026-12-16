@@ -5,8 +5,8 @@
 #curl -v -u admin:geoserver -XPOST -H "Content-type: application/xml" -d "<user><userName>$USERNAME</userName><password>$PASS</password><enabled>true</enabled></user>>" $GEOSERVER_URL/rest/security/usergroup/users
 #fi
 
-mkdir -p $CATALINA_HOME/webapps/geoserver/data/layout
-wget -O $CATALINA_HOME/webapps/geoserver/data/layout/scale.xml https://github.com/AtlasOfLivingAustralia/spatial-database/raw/master/scale.xml
+mkdir -p $GEOSERVER_DATA_DIR/layouts
+wget -O $GEOSERVER_DATA_DIR/layouts/scale.xml https://github.com/AtlasOfLivingAustralia/spatial-database/raw/master/scale.xml
 
 #create workspace
 #curl -v -u $USERNAME:$PASS -XDELETE $GEOSERVER_URL/rest/workspaces/nurc?recurse=true

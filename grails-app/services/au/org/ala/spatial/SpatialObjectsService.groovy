@@ -865,7 +865,7 @@ class SpatialObjectsService {
         so.fieldname = rs.getObject(5)
         so.bbox = rs.getObject(6)
         so.area_km = rs.getObject(7)
-        if (rs.fields.length >= 8) {
+        if (rs.getMetaData().getColumnCount() >= 8) {
             so.featureType = rs.getObject(8)
         }
         so

@@ -106,6 +106,7 @@ dependencies {
     testImplementation "org.spockframework:spock-core"
     testImplementation "org.grails:grails-gorm-testing-support"
     testImplementation "org.mockito:mockito-core"
+    testImplementation "org.apache.tomcat:tomcat-jdbc"
     testImplementation "org.grails:grails-web-testing-support"
     testImplementation "org.grails.plugins:geb"
     testImplementation "org.seleniumhq.selenium:selenium-remote-driver:3.14.0"

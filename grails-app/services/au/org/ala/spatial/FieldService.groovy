@@ -19,10 +19,10 @@ import au.org.ala.spatial.dto.IntersectionFile
 import groovy.sql.Sql
 import org.codehaus.jackson.map.DeserializationConfig
 import org.codehaus.jackson.map.ObjectMapper
-import org.postgresql.core.Field
 import org.springframework.transaction.support.TransactionSynchronizationManager
 
 import java.sql.ResultSet
+import java.sql.ResultSetMetaData
 
 class FieldService {
 
@@ -43,9 +43,11 @@ class FieldService {
         Sql.newInstance(dataSource).query(sql, [id: id], { ResultSet rs ->
             if (rs.next()) {
                 field = new Fields()
-                rs.fields.each { Field f ->
-                    if (field.properties.containsKey(f.columnLabel)) {
-                        field.properties.putAt(f.columnLabel, rs.getObject(f.columnLabel))
+                ResultSetMetaData metaData = rs.getMetaData()
+                for (int i = 1; i <= metaData.getColumnCount(); i++) {
+                    String label = metaData.getColumnLabel(i)
+                    if (field.properties.containsKey(label)) {
+                        field.properties.putAt(label, rs.getObject(label))
                     }
                 }
                 if ("a".equalsIgnoreCase(field.type) || "b".equalsIgnoreCase(field.type)) {
@@ -196,23 +198,20 @@ class FieldService {
 
         List<Fields> fields = new ArrayList()
 
-        Sql.newInstance(dataSource).query(sql, [keywords: keywords], {
-            while (it.next()) {
+        Sql.newInstance(dataSource).query(sql, [keywords: keywords], { ResultSet rs ->
+            ResultSetMetaData metaData = rs.getMetaData()
+            while (rs.next()) {
                 Fields field = new Fields()
                 Layers layer = new Layers()
 
-                int fieldTableOid = 0
-                it.fields.eachWithIndex { Field fname, Integer idx ->
-                    // field first, then layer
-                    if (idx > 0 && fieldTableOid != fname.tableOid) {
-                        if (layer.properties.containsKey(fname.columnLabel)) {
-                            layer.setProperty(fname.columnLabel, it.getObject(idx + 1))
-                        }
-                    } else {
-                        if (field.properties.containsKey(fname.columnLabel)) {
-                            field.setProperty(fname.columnLabel, it.getObject(idx + 1))
-                        }
-                        fieldTableOid = fname.tableOid
+                // field first, then layer. Both tables have columns with the same name, so use the table of the
+                // column (the first column is always from fields) and read the value by index.
+                String fieldTable = metaData.getTableName(1)
+                for (int i = 1; i <= metaData.getColumnCount(); i++) {
+                    String label = metaData.getColumnLabel(i)
+                    def target = metaData.getTableName(i) == fieldTable ? field : layer
+                    if (target.properties.containsKey(label)) {
+                        target.setProperty(label, rs.getObject(i))
                     }
                 }
 

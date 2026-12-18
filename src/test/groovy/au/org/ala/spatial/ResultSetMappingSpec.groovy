@@ -61,6 +61,7 @@ class ResultSetMappingSpec extends Specification implements DataTest {
         Fields field = fieldService.getFieldById('cl22')
 
         then:
+        field.id == 'cl22'
         field.name == 'Field name'
         field.desc == 'Field desc'
         field.type == 'c'
